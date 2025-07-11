@@ -11,7 +11,15 @@
       <dt>Permalink</dt>
       <div class="wa-flank:end">
         <dd><%= link_to @product.permalink %></dd>
-        <wa-button appearance="plain" variant="brand" size="small">Edit</wa-button>
+        <wa-dialog label="Change the permalink" class="dialog-focus" id="permalink-dialog">
+          <%= form_for @product, html: { class: "wa-stack" } do |form| %>
+            <wa-input autofocus label="Permalink" value="<%= @product.permalink %>" name="product[permalink]"></wa-input>
+
+            <wa-button variant="brand" type="submit">Apply</wa-button>
+          <% end %>
+        </wa-dialog>
+
+        <wa-button appearance="plain" variant="brand" size="small" data-dialog="open permalink-dialog">Edit</wa-button>
       </div>
     </div>
   </dl>
