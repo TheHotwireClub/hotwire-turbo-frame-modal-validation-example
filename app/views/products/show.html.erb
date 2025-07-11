@@ -1,0 +1,25 @@
+<p style="color: green"><%= notice %></p>
+
+<div class="wa-stack" id="<%= dom_id @product %>">
+  <h3 class="wa-heading-m"><%= @product.name %></h3>
+  <p class="wa-caption-m"><%= @product.description %></p>
+
+  <wa-divider></wa-divider>
+
+  <dl class="wa-stack wa-gap-2xl">
+    <div class="wa-flank" style="--flank-size: 20ch;">
+      <dt>Permalink</dt>
+      <div class="wa-flank:end">
+        <dd><%= link_to @product.permalink %></dd>
+        <wa-button appearance="plain" variant="brand" size="small">Edit</wa-button>
+      </div>
+    </div>
+  </dl>
+</div>
+
+<div>
+  <%#= link_to "Edit this product", edit_product_path(@product) %>
+  <%#= link_to "Back to products", products_path %>
+
+  <%#= button_to "Destroy this product", @product, method: :delete %>
+</div>
