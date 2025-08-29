@@ -2,6 +2,7 @@
 
 <div class="wa-stack" id="<%= dom_id @product %>">
   <h3 class="wa-heading-m"><%= @product.name %></h3>
+
   <p class="wa-caption-m"><%= @product.description %></p>
 
   <wa-divider></wa-divider>
@@ -11,23 +12,54 @@
       <dt>Permalink</dt>
       <div class="wa-flank:end">
         <dd><%= link_to @product.permalink %></dd>
-        <wa-dialog label="Change the permalink" class="dialog-focus" id="permalink-dialog">
-          <%= form_for @product, html: { class: "wa-stack" } do |form| %>
-            <wa-input autofocus label="Permalink" value="<%= @product.permalink %>" name="product[permalink]"></wa-input>
 
-            <wa-button variant="brand" type="submit">Apply</wa-button>
+        <wa-dialog
+          label="Change the permalink"
+          class="dialog-focus"
+          id="permalink-dialog"
+        >
+          <%= turbo_frame_tag :permalink_dialog do %>
+            <%= form_for @product, html: { class: "wa-stack" } do |form| %>
+              <% if @product.errors.any? %>
+                <wa-callout variant="danger">
+                  <%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:
+
+                  <ul>
+                    <% @product.errors.each do |error| %>
+                      <li><%= error.full_message %></li>
+                    <% end %>
+                  </ul>
+                </wa-callout>
+              <% end %>
+
+              <wa-input
+                autofocus
+                label="Permalink"
+                value="<%= @product.permalink %>"
+                name="product[permalink]"
+              ></wa-input>
+
+              <wa-button variant="brand" type="submit">Apply</wa-button>
+            <% end %>
           <% end %>
         </wa-dialog>
 
-        <wa-button appearance="plain" variant="brand" size="small" data-dialog="open permalink-dialog">Edit</wa-button>
+        <wa-button
+          appearance="plain"
+          variant="brand"
+          size="small"
+          data-dialog="open permalink-dialog"
+        >
+          Edit
+        </wa-button>
       </div>
     </div>
   </dl>
 </div>
 
 <div>
-  <%#= link_to "Edit this product", edit_product_path(@product) %>
-  <%#= link_to "Back to products", products_path %>
+  <%# = link_to "Edit this product", edit_product_path(@product) %>
+  <%# = link_to "Back to products", products_path %>
 
-  <%#= button_to "Destroy this product", @product, method: :delete %>
+  <%# = button_to "Destroy this product", @product, method: :delete %>
 </div>
