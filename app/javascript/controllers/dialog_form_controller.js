@@ -3,10 +3,10 @@ import { Controller } from "@hotwired/stimulus";
 // Connects to data-controller="dialog-form"
 export default class extends Controller {
   async handleSuccess(e) {
-    const { ok, url } = e.detail.fetchResponse.response;
+    const { location, succeeded } = e.detail.fetchResponse;
 
-    if (ok) {
-      Turbo.visit(url, { action: "replace" });
+    if (succeeded) {
+      Turbo.visit(location, { action: "replace" });
     }
   }
 }

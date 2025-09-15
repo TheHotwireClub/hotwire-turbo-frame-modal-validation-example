@@ -33,7 +33,13 @@ class ProductsController < ApplicationController
   # PATCH/PUT /products/1
   def update
     if @product.update(product_params)
-      redirect_to @product, notice: "Product was successfully updated.", status: :see_other
+      flash[:notice] = "Product was successfully updated."
+
+      if turbo_frame_request?
+        head :ok
+      else
+        redirect_to @product, status: :see_other
+      end
     else
       render :show, status: :unprocessable_entity
     end
