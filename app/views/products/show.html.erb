@@ -18,7 +18,7 @@
           class="dialog-focus"
           id="permalink-dialog"
           data-controller="dialog-form"
-          data-action="turbo:submit-end->dialog-form#handleSuccess"
+          data-action="turbo:submit-start->dialog-form#prepareSubmission turbo:submit-end->dialog-form#handleSuccess"
         >
           <%= turbo_frame_tag :permalink_dialog do %>
             <%= form_for @product, html: { class: "wa-stack" } do |form| %>

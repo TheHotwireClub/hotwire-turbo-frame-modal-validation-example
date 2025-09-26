@@ -35,7 +35,7 @@ class ProductsController < ApplicationController
     if @product.update(product_params)
       flash[:notice] = "Product was successfully updated."
 
-      if turbo_frame_request?
+      if !!request.headers["X-Dialog-Form"]
         head :ok
       else
         redirect_to @product, status: :see_other
